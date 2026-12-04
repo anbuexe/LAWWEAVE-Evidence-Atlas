@@ -51,10 +51,10 @@ function Dashboard() {
   const metrics = [
     { l: "Active jurisdictions", v: d.jurisdictions, to: "/sources" },
     { l: "Regulatory sources", v: d.sources, sub: `${d.sourcesVerified} verified`, to: "/sources" },
-    { l: "Potential conflicts", v: d.potential, to: "/findings" },
-    { l: "Unresolved questions", v: d.unresolved, to: "/findings" },
-    { l: "Verified findings", v: d.verified, to: "/findings" },
-    { l: "Pending reviews", v: d.pending, to: "/findings" },
+    { l: "Potential conflicts", v: d.potential, to: "/dashboard" },
+    { l: "Unresolved questions", v: d.unresolved, to: "/dashboard" },
+    { l: "Verified findings", v: d.verified, to: "/dashboard" },
+    { l: "Pending reviews", v: d.pending, to: "/dashboard" },
     { l: "Changes · 30 days", v: d.changes, sub: "new source versions", to: "/sources" },
     { l: "Evidence integrity", v: d.integrity.ok, sub: `${d.integrity.failed} failed · ${d.integrity.unchecked} unchecked`, to: "/sources" },
   ] as const;
@@ -75,7 +75,7 @@ function Dashboard() {
         <Panel title="Open findings by classification"><Chart data={d.risk} color="var(--chart-2)" /></Panel>
         <Panel title="Review workload by stage"><Chart data={d.workload} color="var(--chart-1)" /></Panel>
       </div>
-      <Panel title="Recent activity" className="mt-6" actions={<Link to="/audit" className="text-xs text-primary hover:underline">Full audit log</Link>}>
+      <Panel title="Recent activity" className="mt-6">
         {d.activity.length === 0 ? <Empty title="No activity yet">Start by adding a jurisdiction and a source in the evidence vault.</Empty> : (
           <ul className="divide-y divide-border text-sm">
             {d.activity.map((e) => (

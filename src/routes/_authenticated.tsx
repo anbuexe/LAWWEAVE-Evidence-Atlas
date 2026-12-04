@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Activity, FileText, GitBranch, LayoutDashboard, ListChecks, LogOut, Scale, Settings, ScrollText } from "lucide-react";
+import { Activity, FileText, LayoutDashboard, LogOut } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -24,11 +24,6 @@ function AuthLayout() {
 const NAV = [
   { to: "/dashboard", label: "Intelligence center", icon: LayoutDashboard },
   { to: "/sources", label: "Evidence vault", icon: FileText },
-  { to: "/obligations", label: "Obligations", icon: ListChecks },
-  { to: "/graph", label: "Knowledge graph", icon: GitBranch },
-  { to: "/findings", label: "Findings & review", icon: Scale },
-  { to: "/audit", label: "Audit log", icon: ScrollText },
-  { to: "/settings", label: "Workspace", icon: Settings },
 ] as const;
 
 function Shell({ email }: { email: string }) {
@@ -77,7 +72,7 @@ function CreateWorkspace() {
     e.preventDefault(); setBusy(true);
     const { data, error } = await supabase.rpc("create_workspace", { _name: name });
     setBusy(false);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     select(data); refetch();
   }
   return (

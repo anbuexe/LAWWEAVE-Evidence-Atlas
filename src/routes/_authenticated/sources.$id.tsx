@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Empty, ErrorBox, Field, Loading, PageHeader, Panel, Pill, errMsg, selectCls } from "@/components/lfx/ui";
 import { VerifBadge } from "@/components/lfx/status";
 
-export const Route = createFileRoute("/_authenticated/sources/")({
+export const Route = createFileRoute("/_authenticated/sources/$id")({
   head: () => ({ meta: [{ title: "Source — LexForge X" }, { name: "description", content: "Source evidence record." }, { property: "og:title", content: "Source — LexForge X" }, { property: "og:description", content: "Source evidence record." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: SourceDetail,
 });
@@ -128,7 +128,7 @@ function UploadVersion({ ws, sourceId, onDone }: { ws: string; sourceId: string;
   async function upload(e: React.FormEvent) {
     e.preventDefault();
     if (!file) return;
-    if (file.size > MAX) return toast.error("Files are limited to 20 MB");
+    if (file.size > MAX) { toast.error("Files are limited to 20 MB"); return; }
     setBusy(true);
     try {
       const buf = await file.arrayBuffer();
